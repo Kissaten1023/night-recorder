@@ -1,0 +1,19 @@
+# 每台机器自己的配置与运行数据
+config.json
+run.log
+run.lock
+failures.csv
+STOP
+
+# 测试产物
+_test_*/
+
+# 第三方二进制
+tools/
+
+# 素材与成片
+*.wav
+*.mp4
+*.jpg
+*.png
+!/docs/**/*.png

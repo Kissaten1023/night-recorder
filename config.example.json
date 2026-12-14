@@ -1,0 +1,46 @@
+{
+  "rootDir": "",
+  "ffmpeg": "",
+  "ffprobe": "",
+
+  "startTime": "21:00:00",
+  "stopTime": "03:00:00",
+  "silenceFrom": "00:00:00",
+
+  "devices": [],
+  "probeSeconds": 4,
+  "probeMinDb": -60.0,
+
+  "segmentSeconds": 300,
+  "lockIdleSeconds": 300,
+  "secondsUntilSilence": 1800,
+  "silenceMetric": "mean",
+  "silenceDb": -46.0,
+  "zeroSeconds": 600,
+  "zeroMeanDb": -90.0,
+  "zeroMaxDb": -80.0,
+
+  "minTotalSeconds": 3600,
+  "sampleRate": 48000,
+  "channels": 1,
+
+  "videoWidth": 1920,
+  "videoHeight": 1080,
+  "blurSigma": 25,
+  "clockEnabled": true,
+  "clockFont": "C:/Windows/Fonts/segoeuil.ttf",
+  "clockFontSize": 250,
+  "fps": 5,
+  "crf": 28,
+  "preset": "veryfast",
+  "audioBitrate": "128k",
+
+  "encodeTimeoutMinutes": 40,
+  "minOutputSeconds": 10,
+  "minOutputBytes": 1000000,
+  "minFreeGB": 3.0,
+  "shutdownAfterSuccess": true,
+  "shutdownIfIdleSeconds": 300,
+  "shutdownDelaySeconds": 60,
+  "consecutiveFailureLimit": 2
+}
