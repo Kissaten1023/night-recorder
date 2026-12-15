@@ -34,6 +34,10 @@
   "crf": 28,
   "preset": "veryfast",
   "audioBitrate": "128k",
+  "humFilter": true,
+  "humFilterBaseHz": 50,
+  "humFilterMaxHz": 10000,
+  "humFilterWideHz": [6600, 7000, 8000],
 
   "encodeTimeoutMinutes": 40,
   "minOutputSeconds": 10,

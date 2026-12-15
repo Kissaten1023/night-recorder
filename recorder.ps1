@@ -294,7 +294,7 @@ public class IdleLock {
 
     $done = @{}
     $lastCheck = Get-Date
-    $prevIdle = 100000
+    $prevIdle = -1
     while (-not $sp.HasExited) {
         Start-Sleep -Seconds 5
         $lockIdle = [int]$cfg.lockIdleSeconds
@@ -433,10 +433,27 @@ public class IdleLock {
             '-i', $merged,
             '-vf', $vf,
             '-c:v', 'libx264', '-preset', [string]$cfg.preset, '-crf', ([string]$cfg.crf), '-tune', 'stillimage',
-            '-pix_fmt', 'yuv420p',
-            '-c:a', 'aac', '-b:a', [string]$cfg.audioBitrate,
-            '-t', ([string]$audioDur), $mp4
+            '-pix_fmt', 'yuv420p'
         )
+
+        # 工频嗡声与高频啸叫的陷波链, 只在编码阶段应用, 不影响静音判定
+        $audioFilters = @()
+        if ([bool]$cfg.humFilter) {
+            $baseHz = [int]$cfg.humFilterBaseHz
+            $maxHz = [int]$cfg.humFilterMaxHz
+            $audioFilters += 'highpass=f=120:p=2'
+            $audioFilters += ('bandreject=f={0}:width_type=h:width=10' -f $baseHz)
+            $audioFilters += ('bandreject=f={0}:width_type=h:width=10' -f ($baseHz * 2))
+            for ($h = $baseHz * 3; $h -le $maxHz; $h += $baseHz) {
+                $audioFilters += ('bandreject=f={0}:width_type=h:width=12' -f $h)
+            }
+            foreach ($h in @($cfg.humFilterWideHz)) {
+                $audioFilters += ('bandreject=f={0}:width_type=h:width=200' -f [int]$h)
+            }
+        }
+        if ($audioFilters.Count -gt 0) { $ffArgs += @('-af', ($audioFilters -join ',')) }
+        $ffArgs += @('-c:a', 'aac', '-b:a', [string]$cfg.audioBitrate, '-t', ([string]$audioDur), $mp4)
+
         $encLog = Join-Path $targetDir 'encode.log'
         $p = Start-Process -FilePath $FF -ArgumentList $ffArgs -NoNewWindow -PassThru -RedirectStandardError $encLog
         $finished = $p.WaitForExit([int]$cfg.encodeTimeoutMinutes * 60 * 1000)

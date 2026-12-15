@@ -102,6 +102,10 @@ install.ps1 会依次询问素材根目录、查找或下载 ffmpeg、生成 con
 | `blurSigma` | 25 | 背景模糊强度，0 为不模糊 |
 | `clockEnabled` | true | 是否叠时钟 |
 | `crf` / `fps` | 28 / 5 | 编码质量与帧率 |
+| `humFilter` | true | 编码时是否加陷波链去除工频嗡声与高频啸叫 |
+| `humFilterBaseHz` | 50 | 工频基频，谐波按它的整数倍生成 |
+| `humFilterMaxHz` | 10000 | 陷波覆盖到的最高谐波频率 |
+| `humFilterWideHz` | `[6600, 7000, 8000]` | 额外加宽陷波的频点，宽度 200 Hz |
 | `shutdownAfterSuccess` | true | 出片后是否关机 |
 | `shutdownIfIdleSeconds` | 300 | 空闲多久才允许关机 |
 
