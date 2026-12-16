@@ -95,7 +95,7 @@ if (-not $SkipTask) {
         Write-Host "计划任务 $TaskName 已存在, 跳过. 如需重建加 -Force"
     } else {
         $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-            -Argument ('-NoProfile -ExecutionPolicy Bypass -File "' + $recorder + '"')
+            -Argument ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $recorder + '"')
         $t1 = New-ScheduledTaskTrigger -Daily -At '21:00'
         $t2 = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
         $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries `
